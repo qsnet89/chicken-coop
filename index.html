@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f4ed">
+  <title>Kandang Ayam · Panel Kontrol</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="#overview" aria-label="Panel kandang ayam">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 21.5c0-5.5 3.5-9.5 8-9.5s8 4 8 9.5M12 12l-2-3m10 3 2-3M12 22v3m8-3v3M13 16h.1M19 16h.1"/><path d="M14 19h4l-2 2z"/></svg></span>
+        <span><strong>Kandang</strong><small>Panel kontrol</small></span>
+      </a>
+      <div class="side-label">PERANGKAT</div>
+      <nav>
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span>Ringkasan</a>
+        <a class="nav-link" href="#kontrol"><span class="nav-icon">◉</span>Kontrol</a>
+        <a class="nav-link" href="#sensor"><span class="nav-icon">⌁</span>Sensor</a>
+      </nav>
+      <div class="side-bottom">
+        <div class="device-card"><span class="device-symbol">ESP</span><div><strong>ESP32 Controller</strong><small id="sidebarConnection">Mode simulasi</small></div><span class="connection-dot" id="connectionDot"></span></div>
+        <p class="side-note">Kontrol lokal untuk kandang Anda.</p>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb">Perangkat <span>/</span> Kandang utama</div>
+        <div class="top-actions"><span class="mode-chip" id="modeChip"><i></i> MENUNGGU ESP32</span></div>
+      </header>
+
+      <section class="page-heading">
+        <div><p class="eyebrow">PEMANTAUAN LOKAL</p><h1>Kandang utama</h1><p class="subheading">Pantau kondisi dan kendalikan perangkat kandang dari satu tempat.</p></div>
+        <div class="updated"><span class="live-pip"></span><span id="lastUpdated">Menyiapkan data…</span></div>
+      </section>
+
+      <section class="status-strip" aria-label="Status perangkat">
+        <div class="status-icon">⌂</div><div class="status-copy"><strong id="deviceState">Menunggu koneksi</strong><span id="deviceCaption">Menunggu data dari ESP32.</span></div>
+      </section>
+
+      <section class="metrics-grid" id="sensor" aria-label="Pembacaan sensor">
+        <article class="metric-card temperature-card"><div class="metric-top"><span class="metric-label">SUHU</span><span class="metric-icon warm">°</span></div><div class="metric-value"><span id="temperature">--.-</span><small>°C</small></div><div class="metric-foot"><span class="metric-status" id="temperatureStatus">Menunggu data</span><span class="metric-detail">DHT11</span></div><div class="range-track"><span id="temperatureRange"></span></div></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-label">KELEMBAPAN</span><span class="metric-icon blue">≈</span></div><div class="metric-value"><span id="humidity">--</span><small>%</small></div><div class="metric-foot"><span class="metric-status">Udara kandang</span><span class="metric-detail">DHT11</span></div><div class="range-track blue-track"><span id="humidityRange"></span></div></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-label">ARUS LAMPU</span><span class="metric-icon amber">ϟ</span></div><div class="metric-value"><span id="lightCurrent">-.---</span><small>A</small></div><div class="metric-foot"><span class="metric-status" id="lightLoad">Beban belum diketahui</span><span class="metric-detail">ACS712</span></div><div class="load-lamps" id="lampCount" aria-label="0 dari 2 lampu terdeteksi"><i></i><i></i><span>0 / 2 lampu</span></div></article>
+        <article class="metric-card"><div class="metric-top"><span class="metric-label">ARUS KIPAS</span><span class="metric-icon teal">↻</span></div><div class="metric-value"><span id="fanCurrent">-.---</span><small>A</small></div><div class="metric-foot"><span class="metric-status" id="fanLoad">Kipas belum diketahui</span><span class="metric-detail">ACS712</span></div><div class="range-track teal-track"><span id="fanRange"></span></div></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel">
+          <div class="panel-heading"><div><h2>Kondisi kandang</h2><p>Perubahan suhu dan kelembapan</p></div><span class="period-label">SEKARANG</span></div>
+          <div class="chart-legend"><span><i class="legend-temp"></i>Suhu <b id="legendTemp">--.-°</b></span><span><i class="legend-hum"></i>Kelembapan <b id="legendHum">--%</b></span></div>
+          <div class="chart-wrap"><canvas id="historyChart" aria-label="Grafik riwayat suhu dan kelembapan" role="img"></canvas><div class="chart-empty" id="chartEmpty">Data grafik akan muncul setelah sensor terbaca.</div></div>
+          <div class="chart-times"><span>10 menit lalu</span><span>5 menit lalu</span><span>Sekarang</span></div>
+        </article>
+
+        <article class="panel control-panel" id="kontrol">
+          <div class="panel-heading"><div><h2>Kontrol perangkat</h2><p>Atur lampu dan sirkulasi udara</p></div><span class="manual-indicator" id="controlLock">TERKUNCI</span></div>
+          <div class="mode-control"><div class="mode-copy"><strong>Mode kendali</strong><small>Kipas mengikuti suhu pada mode otomatis</small></div><div class="push-actions mode-actions" role="group" aria-label="Pilih mode kendali"><button class="push-button" id="autoButton" type="button" aria-pressed="true">AUTO</button><button class="push-button" id="manualButton" type="button" aria-pressed="false">MANUAL</button></div><span class="state-indicator is-on" id="modeIndicator" role="status" aria-live="polite"><i></i><span>AUTO</span></span></div>
+          <div class="control-row"><div class="control-visual lamp-visual">☼</div><div class="control-name"><strong>Lampu kandang</strong><small id="lampRelayState">Relay mati · 0 dari 2 lampu</small></div><div class="push-actions" role="group" aria-label="Kontrol lampu kandang"><button class="push-button push-on" id="lampOnButton" type="button" disabled>ON</button><button class="push-button push-off" id="lampOffButton" type="button" disabled>OFF</button><span class="state-indicator is-off" id="lampIndicator" role="status" aria-live="polite"><i></i><span>OFF</span></span></div></div>
+          <div class="control-row"><div class="control-visual fan-visual">↻</div><div class="control-name"><strong>Kipas</strong><small id="fanRelayState">Relay mati</small></div><div class="push-actions" role="group" aria-label="Kontrol kipas"><button class="push-button push-on" id="fanOnButton" type="button" disabled>ON</button><button class="push-button push-off" id="fanOffButton" type="button" disabled>OFF</button><span class="state-indicator is-off" id="fanIndicator" role="status" aria-live="polite"><i></i><span>OFF</span></span></div></div>
+          <p class="control-hint" id="controlHint">Kontrol manual tersedia saat mode otomatis dimatikan.</p>
+        </article>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="panel thresholds-panel"><div class="panel-heading"><div><h2>Batas suhu otomatis</h2><p>Kipas menyala saat suhu melewati batas</p></div><span class="threshold-icon">°C</span></div><div class="threshold-line"><span>Suhu kipas menyala</span><strong id="onThreshold">30°C</strong></div><div class="threshold-line"><span>Suhu kipas mati</span><strong id="offThreshold">28°C</strong></div><p class="threshold-foot">Atur nilai melalui firmware ESP32.</p></article>
+        <article class="panel activity-panel"><div class="panel-heading"><div><h2>Aktivitas terbaru</h2><p>Perubahan perangkat dan peringatan</p></div><div class="activity-actions"><button class="quiet-button" id="notificationButton" type="button">Aktifkan notifikasi</button><button class="quiet-button" id="clearActivity" type="button">Hapus</button></div></div><ul class="activity-list" id="activityList"><li><span class="activity-mark info">i</span><span><strong>Panel dibuka</strong><small>Belum ada data perangkat</small></span><time>sekarang</time></li></ul></article>
+      </section>
+      <footer>Panel terhubung ke server hosting</footer>
+    </main>
+  </div>
+
+</body>
+</html>

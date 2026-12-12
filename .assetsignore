@@ -1,0 +1,17 @@
+# Worker code and Wrangler configuration are server-side only.
+worker.js
+wrangler.jsonc
+.assetsignore
+.gitignore
+.dev.vars
+.wrangler/
+
+# Do not publish the legacy PHP deployment, credentials, or device examples.
+*.php
+.htaccess
+data/
+firmware/
+
+# Documentation and migrations are not website assets.
+*.md
+migrations/
